@@ -1,0 +1,17 @@
+# Ignore dependencies
+node_modules/
+
+# Ignore build output
+/dist/
+
+# Ignore common logs
+npm-debug.log*
+yarn-debug.log*
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore editor folders
+.idea/
+.vscode/

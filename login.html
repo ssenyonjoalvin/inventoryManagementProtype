@@ -1,0 +1,68 @@
+<!-- Minimal login page that sets localStorage.currentUser and redirects to index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login - Da White Inventory System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md bg-white p-6 rounded shadow">
+        <h1 class="text-2xl font-semibold mb-4">Login</h1>
+        <p class="text-sm text-gray-600 mb-4">Use default accounts: <strong>admin/admin</strong> or
+            <strong>user/user</strong></p>
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Username</label>
+                <input id="username" type="text" required class="mt-1 block w-full border rounded px-3 py-2" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Password</label>
+                <input id="password" type="password" required class="mt-1 block w-full border rounded px-3 py-2" />
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded">Login</button>
+            </div>
+        </form>
+        <p id="err" class="text-sm text-red-600 mt-3 hidden"></p>
+    </div>
+
+    <script>
+        // Same default users used in index.html
+        const DEFAULT_USERS = [
+            { username: 'admin', password: 'admin', role: 'admin' },
+            { username: 'user', password: 'user', role: 'user' }
+        ];
+
+        const form = document.getElementById('loginForm');
+        const err = document.getElementById('err');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value;
+            const found = DEFAULT_USERS.find(x => x.username === u && x.password === p);
+            if (!found) {
+                err.textContent = 'Invalid credentials';
+                err.classList.remove('hidden');
+                setTimeout(() => err.classList.add('hidden'), 3000);
+                return;
+            }
+            localStorage.setItem('currentUser', JSON.stringify({ username: found.username, role: found.role }));
+            // Redirect to main app
+            location.href = 'index.html';
+        });
+
+        // If already logged in, go straight to index
+        try {
+            if (localStorage.getItem('currentUser')) {
+                location.href = 'index.html';
+            }
+        } catch (e) { }
+    </script>
+</body>
+
+</html>
